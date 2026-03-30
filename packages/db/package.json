@@ -1,0 +1,20 @@
+{
+  "name": "@mvp/db",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mvp/config": "workspace:*",
+    "@mvp/domain": "workspace:*",
+    "@prisma/client": "6.19.2",
+    "pg": "^8.13.1"
+  },
+  "scripts": {
+    "prisma:generate": "prisma generate",
+    "prisma:push": "prisma db push",
+    "check": "tsc --project tsconfig.json"
+  }
+}

@@ -1,0 +1,183 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model TradingRun {
+  id              String          @id @default(uuid())
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  symbol          String
+  side            String
+  mode            String
+  status          String
+  signal          Json
+  tradeIntent     Json?
+  evidencePack    Json?
+  bullCase        Json?
+  bearCase        Json?
+  orderPlan       Json?
+  riskDecision    Json?
+  executionResult Json?
+  auditEvents     AuditEvent[]
+  approvalEvents  ApprovalEvent[]
+  runMetric       RunMetric?
+  agentMetrics    AgentMetric[]
+
+  @@index([status, createdAt])
+  @@index([symbol, createdAt])
+}
+
+model AuditEvent {
+  id        String     @id @default(uuid())
+  runId     String
+  createdAt DateTime   @default(now())
+  stage     String
+  message   String
+  payload   Json?
+  run       TradingRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([runId, createdAt])
+}
+
+model ApprovalEvent {
+  id         String     @id @default(uuid())
+  runId      String
+  createdAt  DateTime   @default(now())
+  actorId    String
+  actorLabel String
+  action     String
+  note       String?
+  payload    Json?
+  run        TradingRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([runId, createdAt])
+}
+
+model PortfolioSnapshot {
+  id                String   @id @default(uuid())
+  createdAt         DateTime @default(now())
+  source            String
+  equity            Float
+  portfolioValue    Float
+  cash              Float
+  buyingPower       Float
+  longMarketValue   Float?
+  shortMarketValue  Float?
+  unrealizedPnlUsd  Float
+  positionCount     Int
+
+  @@index([createdAt])
+}
+
+model PositionSnapshot {
+  id                 String   @id @default(uuid())
+  createdAt          DateTime @default(now())
+  symbol             String
+  side               String?
+  qty                Float
+  avgEntryPrice      Float?
+  currentPrice       Float?
+  marketValue        Float?
+  unrealizedPnlUsd   Float?
+  unrealizedPnlPercent Float?
+
+  @@index([createdAt])
+  @@index([symbol, createdAt])
+}
+
+model RunMetric {
+  id                  String     @id @default(uuid())
+  runId               String     @unique
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+  symbol              String
+  side                String
+  mode                String
+  status              String
+  brokerStatus        String?
+  requestedNotionalUsd Float
+  finalNotionalUsd    Float?
+  latestPrice         Float?
+  entryPrice          Float?
+  filledAvgPrice      Float?
+  unrealizedPnlUsd    Float?
+  realizedPnlUsd      Float?
+  slippageBps         Float?
+  decisionLatencyMs   Int?
+  approvalLatencyMs   Int?
+  fillLatencyMs       Int?
+  isClosed            Boolean    @default(false)
+  closedAt            DateTime?
+  win                 Boolean?
+  run                 TradingRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([updatedAt])
+  @@index([symbol, updatedAt])
+}
+
+model AgentMetric {
+  id                String     @id @default(uuid())
+  runId             String
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+  agentName         String
+  agentRole         String
+  symbol            String
+  side              String
+  stance            String
+  confidence        Float?
+  score             Float
+  attributedPnlUsd  Float?
+  verdict           String
+  closedRun         Boolean     @default(false)
+  win               Boolean?
+  note              String?
+  run               TradingRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@unique([runId, agentName])
+  @@index([agentName, updatedAt])
+  @@index([symbol, updatedAt])
+}
+
+model TradeActivity {
+  id              String   @id
+  createdAt       DateTime @default(now())
+  transactionTime DateTime
+  activityType    String
+  orderId         String?
+  symbol          String
+  side            String
+  qty             Float
+  price           Float
+  cumQty          Float?
+  leavesQty       Float?
+  type            String
+  raw             Json?
+
+  @@index([transactionTime])
+  @@index([symbol, transactionTime])
+  @@index([orderId, transactionTime])
+}
+
+model ShortScan {
+  id             String   @id
+  createdAt      DateTime @default(now())
+  source         String
+  status         String
+  marketDataFeed String
+  universeSize   Int
+  scannedSymbols Int
+  candidateCount Int
+  durationMs     Int
+  error          String?
+  payload        Json
+
+  @@index([createdAt])
+  @@index([status, createdAt])
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@mvp/risk",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mvp/config": "workspace:*",
+    "@mvp/domain": "workspace:*"
+  },
+  "scripts": {
+    "check": "tsc --project tsconfig.json"
+  }
+}
+

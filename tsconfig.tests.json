@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@mvp/agents": ["packages/agents/src/index.ts"],
+      "@mvp/config": ["packages/config/src/index.ts"],
+      "@mvp/data": ["packages/data/src/index.ts"],
+      "@mvp/db": ["packages/db/src/index.ts"],
+      "@mvp/domain": ["packages/domain/src/index.ts"],
+      "@mvp/execution": ["packages/execution/src/index.ts"],
+      "@mvp/orchestration": ["packages/orchestration/src/index.ts"],
+      "@mvp/orchestration/approval": ["packages/orchestration/src/approval.ts"],
+      "@mvp/risk": ["packages/risk/src/index.ts"],
+      "@mvp/screener": ["packages/screener/src/index.ts"],
+      "@mvp/telemetry": ["packages/telemetry/src/index.ts"]
+    }
+  },
+  "include": ["tests/**/*.ts"]
+}

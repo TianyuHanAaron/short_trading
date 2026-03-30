@@ -1,0 +1,23 @@
+{
+  "name": "@mvp/orchestration",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./approval": "./src/approval.ts"
+  },
+  "dependencies": {
+    "@mvp/agents": "workspace:*",
+    "@mvp/config": "workspace:*",
+    "@mvp/db": "workspace:*",
+    "@mvp/domain": "workspace:*",
+    "@mvp/data": "workspace:*",
+    "@mvp/execution": "workspace:*",
+    "@mvp/risk": "workspace:*",
+    "@mvp/telemetry": "workspace:*"
+  },
+  "scripts": {
+    "check": "tsc --project tsconfig.json"
+  }
+}

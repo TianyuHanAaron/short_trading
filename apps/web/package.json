@@ -1,0 +1,25 @@
+{
+  "name": "@mvp/web",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "check": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@mvp/config": "workspace:*",
+    "@mvp/data": "workspace:*",
+    "@mvp/db": "workspace:*",
+    "@mvp/domain": "workspace:*",
+    "@mvp/orchestration": "workspace:*",
+    "@mvp/risk": "workspace:*",
+    "@mvp/screener": "workspace:*",
+    "@mvp/telemetry": "workspace:*",
+    "next": "^15.1.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

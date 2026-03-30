@@ -1,0 +1,19 @@
+{
+  "name": "@mvp/agents",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^2.0.0",
+    "@mvp/config": "workspace:*",
+    "@mvp/domain": "workspace:*",
+    "ai": "^5.0.0",
+    "zod": "^3.25.76"
+  },
+  "scripts": {
+    "check": "tsc --project tsconfig.json"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@mvp/worker",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --import tsx src/main.ts",
+    "build": "tsc --project tsconfig.json",
+    "check": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@mvp/config": "workspace:*",
+    "@mvp/data": "workspace:*",
+    "@mvp/db": "workspace:*",
+    "@mvp/orchestration": "workspace:*",
+    "@mvp/screener": "workspace:*",
+    "@mvp/telemetry": "workspace:*"
+  }
+}
